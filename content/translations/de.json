@@ -293,7 +293,8 @@
     "notDone": "Was nach unserem Wissen noch fehlt",
     "gaps": [
       "Die Website wurde nicht von einer Person mit Screenreader getestet.",
-      "Die bewegte Anzeige im Kopfbereich ist dekorativ und für Screenreader ausgeblendet."
+      "Die bewegte Anzeige im Kopfbereich ist dekorativ und für Screenreader ausgeblendet.",
+      "Die arabische Version kam am 24. Dezember 2026 hinzu, nach diesem Test. Ihre Seiten wurden in Computer- und Handybreite geprüft, der vollständige Test wurde für sie aber nicht wiederholt."
     ],
     "report": "Problem melden",
     "reportText": "Schreiben Sie an {email}, und eine namentlich benannte Person antwortet Ihnen.",

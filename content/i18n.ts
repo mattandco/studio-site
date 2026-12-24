@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/languages";
+import ar from "./translations/ar.json";
 import de from "./translations/de.json";
 import en from "./translations/en.json";
 import es from "./translations/es.json";
@@ -97,7 +98,7 @@ export type Content = Omit<typeof en, "projects" | "insights" | "servicePages"> 
 // Every figure in the projects comes from a dated measurement in the project's
 // own records, or from a test of the live site. Name only what each client has
 // cleared for publication. Translations are checked by scripts/check-translations.mjs.
-const CONTENT = { de, en, es, fr, pt } as unknown as Record<Lang, Content>;
+const CONTENT = { ar, de, en, es, fr, pt } as unknown as Record<Lang, Content>;
 
 export const getContent = (lang: Lang) => CONTENT[lang];
 

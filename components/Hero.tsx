@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { HERO_LANGUAGES, setLogoStep } from "@/lib/hero";
 import DiscussLink from "@/components/DiscussLink";
 import type { Lang } from "@/lib/languages";
@@ -9,12 +9,16 @@ type Phase = "intro" | "in" | "out" | "none" | "hide";
 
 const HOLD = 3400;
 
+// Arabic moves by whole words, so its letters stay joined. The rest move by letter.
+const parts = (text: string, code: string) => (code === "ar" ? text.split(" ") : Array.from(text));
+
 function duration(index: number, phase: Phase) {
-  const { first, second } = HERO_LANGUAGES[index];
-  const count = Array.from(first + second).length - 1;
-  if (phase === "out") return 700 + count * 24;
-  if (phase === "in") return 1300 + count * 46;
-  return 1700 + count * 64;
+  const { code, first, second } = HERO_LANGUAGES[index];
+  const count = parts(first, code).length + parts(second, code).length - 1;
+  const words = code === "ar";
+  if (phase === "out") return 700 + count * (words ? 90 : 24);
+  if (phase === "in") return 1300 + count * (words ? 150 : 46);
+  return 1700 + count * (words ? 180 : 64);
 }
 
 function Letters({
@@ -30,22 +34,26 @@ function Letters({
   phase: Phase;
   generation: number;
 }) {
+  const words = code === "ar";
   return (
     <>
-      {Array.from(text).map((part, index) => {
+      {parts(text, code).map((part, index) => {
         const step = offset + index;
         const animation =
           phase === "none" || phase === "hide"
             ? "none"
             : phase === "out"
-              ? `heroLeave .7s cubic-bezier(.7,0,.84,0) ${step * 24}ms both`
+              ? `heroLeave .7s cubic-bezier(.7,0,.84,0) ${step * (words ? 90 : 24)}ms both`
               : phase === "in"
-                ? `heroRise 1.3s cubic-bezier(.16,1,.3,1) ${step * 46}ms both`
-                : `heroRise 1.5s cubic-bezier(.16,1,.3,1) ${200 + step * 64}ms both`;
+                ? `heroRise 1.3s cubic-bezier(.16,1,.3,1) ${step * (words ? 150 : 46)}ms both`
+                : `heroRise 1.5s cubic-bezier(.16,1,.3,1) ${200 + step * (words ? 180 : 64)}ms both`;
         return (
-          <span key={`${generation}${code}${index}`} className="hero-unit">
-            <span style={phase === "hide" ? { animation, transform: "translateY(112%)" } : { animation }}>{part === " " ? " " : part}</span>
-          </span>
+          <Fragment key={`${generation}${code}${index}`}>
+            {words && index > 0 ? " " : null}
+            <span className="hero-unit">
+              <span style={phase === "hide" ? { animation, transform: "translateY(112%)" } : { animation }}>{part === " " ? " " : part}</span>
+            </span>
+          </Fragment>
         );
       })}
     </>
@@ -164,6 +172,7 @@ export default function Hero({ lang, text }: { lang: Lang; text: HeroText }) {
 
   const language = HERO_LANGUAGES[index];
   const { code } = language;
+  const ar = code === "ar";
   const long = code === "es" || code === "fr" || code === "pt";
 
   return (
@@ -171,8 +180,10 @@ export default function Hero({ lang, text }: { lang: Lang; text: HeroText }) {
       <div className="hero-top">
         <div className="hero-caption">
           <span aria-hidden="true" className="hero-caption-text">
-            <span className="tabular">{`0${index + 1} / 0${HERO_LANGUAGES.length}`}</span>
-            <span lang={code}>{language.name}</span>
+            <span dir="ltr" className="tabular">{`0${index + 1} / 0${HERO_LANGUAGES.length}`}</span>
+            <span lang={code} dir={ar ? "rtl" : "ltr"}>
+              {language.name}
+            </span>
           </span>
           <button type="button" onClick={toggle} className="hero-pause">
             {paused ? (
@@ -192,18 +203,18 @@ export default function Hero({ lang, text }: { lang: Lang; text: HeroText }) {
           style={{
             color: language.colour,
             fontSize: long ? "clamp(50px,10.8vw,188px)" : "clamp(60px,12.6vw,216px)",
-            lineHeight: 1,
-            letterSpacing: "-0.05em",
+            lineHeight: ar ? 1.3 : 1,
+            letterSpacing: ar ? 0 : "-0.05em",
           }}
         >
-          <span lang={code} className="hero-lines">
+          <span lang={code} dir={ar ? "rtl" : "ltr"} className="hero-lines">
             <span>
               <Letters text={language.first} offset={0} code={code} phase={phase} generation={generation} />
             </span>
             <span className="hero-line-end">
               <Letters
                 text={language.second}
-                offset={Array.from(language.first).length}
+                offset={parts(language.first, code).length}
                 code={code}
                 phase={phase}
                 generation={generation}

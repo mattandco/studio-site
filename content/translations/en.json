@@ -293,7 +293,8 @@
     "notDone": "What we know is not done",
     "gaps": [
       "The site has not been tested by a person using a screen reader.",
-      "The moving display in the hero is decorative and hidden from screen readers."
+      "The moving display in the hero is decorative and hidden from screen readers.",
+      "The Arabic version was added on 24 December 2026, after that test. Its pages were checked at computer and phone widths, but the full test has not been repeated on them."
     ],
     "report": "Report a problem",
     "reportText": "Write to {email} and a named person will reply.",

@@ -39,6 +39,14 @@ body {
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
+/* Arabic letters: the full set on the Arabic pages, and on the others only the few in
+   the hero's moving display and the language button. */
+html[lang="ar"] {
+  --font-body: var(--font-arabic), var(--font-golos), system-ui, sans-serif;
+}
+html:not([lang="ar"]) :is(.hero-display, .hero-caption-text, .language-row) :lang(ar) {
+  font-family: var(--font-alexandria), var(--font-body);
+}
 a {
   color: inherit;
   text-decoration: none;
@@ -1920,4 +1928,154 @@ html[dir="rtl"] .reading-bar {
 .plain-page a,
 .drawer-done a {
   overflow-wrap: anywhere;
+}
+
+/* ---------- Arabic pages ---------- */
+/* Layout mirrors by itself through flex, grid and logical properties. These are the parts
+   that name a side, a direction of travel or a measure made for Latin letters. */
+
+/* Arabic letters join, so they take no letter spacing. The logo, the email address and the
+   Latin words in the moving display keep theirs. */
+html[lang="ar"] body *:not(.logo, .logo *, .contact-email, .hero-display, .hero-display *, [data-nv-intro], [data-nv-intro] *) {
+  letter-spacing: 0 !important;
+}
+/* Arabic has taller letters, dots and marks, so every size needs more room between lines. */
+html[lang="ar"] body {
+  line-height: 1.8;
+}
+html[lang="ar"] .type-xl {
+  font-size: clamp(32px, 4.2vw, 66px);
+  line-height: 1.4;
+}
+html[lang="ar"] .type-lg {
+  font-size: clamp(25px, 2.6vw, 42px);
+  line-height: 1.5;
+}
+html[lang="ar"] .type-md {
+  font-size: clamp(20px, 1.9vw, 30px);
+  line-height: 1.65;
+}
+html[lang="ar"] .type-cta {
+  max-width: 13em;
+  font-size: clamp(40px, 6.4vw, 108px);
+  line-height: 1.35;
+}
+html[lang="ar"] .hero-title {
+  line-height: 1.6;
+}
+html[lang="ar"] .body-heading,
+html[lang="ar"] .post-body blockquote,
+html[lang="ar"] .drawer-done-title {
+  line-height: 1.55;
+}
+html[lang="ar"] .case-title {
+  font-size: clamp(38px, 6vw, 104px);
+  line-height: 1.3;
+}
+html[lang="ar"] .insights-title {
+  font-size: clamp(48px, 8vw, 136px);
+  line-height: 1.4;
+}
+html[lang="ar"] .post-title {
+  font-size: clamp(32px, 4.6vw, 78px);
+  line-height: 1.4;
+}
+html[lang="ar"] :is(.insights-name, .more-name) {
+  line-height: 1.5;
+}
+html[lang="ar"] .insights-name {
+  font-size: clamp(24px, 2.8vw, 44px);
+}
+html[lang="ar"] .insights-name::before {
+  top: 0.65em;
+}
+html[lang="ar"] .next-case-name {
+  font-size: clamp(36px, 5.6vw, 94px);
+  line-height: 1.3;
+}
+html[lang="ar"] :is(.work-title, .decision h3, .plan-name, .drawer-head h2) {
+  line-height: 1.55;
+}
+html[lang="ar"] :is(.fact-row, .plan-for, .plan-features, .field-help, .field-error) {
+  line-height: 1.7;
+}
+html[lang="ar"] :is(.case-body, .service-intro, .service-note, .plain-page) {
+  font-size: 17px;
+  line-height: 1.95;
+}
+html[lang="ar"] .post-body {
+  font-size: 18px;
+  line-height: 1.95;
+}
+html[lang="ar"] .post-body .post-lead {
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.8;
+}
+html[lang="ar"] .carbon-badge {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+html[lang="ar"] :is(h1, h2, h3, .type-lg, .type-xl, .type-cta) {
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+/* Latin and number-first text keeps its own order but lines up with the page. */
+html[dir="rtl"] :is(.footer-row > [dir="ltr"], .people dt, .case-sources li, .field input[dir="ltr"], .figures dd) {
+  text-align: right;
+}
+html[dir="rtl"] .figures dd {
+  direction: ltr;
+}
+html[dir="rtl"] .stack-chip {
+  left: auto;
+  right: 16px;
+}
+html[dir="rtl"] .carbon-result {
+  border-right: 0.13em solid #00ffbc;
+  border-left: 0;
+  border-radius: 0 0.3em 0.3em 0;
+}
+html[dir="rtl"] .carbon-link {
+  border-left: 0.13em solid #0e11a8;
+  border-right: 0;
+  border-radius: 0.3em 0 0 0.3em;
+}
+
+/* Movement runs the way the page reads. */
+html[dir="rtl"] .services li::after {
+  transform-origin: right center;
+}
+html[dir="rtl"] .next-case a:hover .next-case-name,
+html[dir="rtl"] .insights-list a:hover .insights-name {
+  translate: -0.45em 0;
+}
+html[dir="rtl"] .site-nav a {
+  background-position: 0 100%;
+}
+html[dir="rtl"] .site-nav a:hover,
+html[dir="rtl"] .site-nav a.is-current {
+  background-position: 100% 100%;
+}
+@keyframes underline-sweep-rtl {
+  0% {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+  45% {
+    background-size: 0% 1px;
+    background-position: 0 100%;
+  }
+  55% {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+  100% {
+    background-size: 100% 1px;
+    background-position: 100% 100%;
+  }
+}
+html[dir="rtl"] :is(.link, .contact-side a, .contact-email, .site-nav .read-in a):hover {
+  animation-name: underline-sweep-rtl;
 }

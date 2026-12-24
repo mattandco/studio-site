@@ -8,13 +8,14 @@ export type HeroLanguage = {
   second: string;
 };
 
-// "Design Studio" in the site's five languages, in the order of the language buttons.
+// "Design Studio" in the site's six languages, in the order of the language buttons.
 export const HERO_LANGUAGES: HeroLanguage[] = [
   { code: "en", colour: "#D9480F", name: "English", first: "Design", second: "Studio" },
   { code: "es", colour: "#B57A00", name: "Español", first: "Estudio", second: "de diseño" },
   { code: "fr", colour: "#2457D6", name: "Français", first: "Studio", second: "de design" },
   { code: "de", colour: "#138A55", name: "Deutsch", first: "Design-", second: "studio" },
   { code: "pt", colour: "#7B3FE4", name: "Português", first: "Estúdio", second: "de design" },
+  { code: "ar", colour: "#D6246E", name: "العربية", first: "استوديو", second: "تصميم" },
 ];
 
 // The logo's six colours, clockwise from the top left dot.
@@ -28,8 +29,8 @@ export function logoColours(step: number): string[] {
 }
 
 // The hero and the logo sit in different parts of the page, so the logo's place
-// lives in a small store rather than in either component. It counts turns rather
-// than languages: five languages and six dots, and the logo always moves one place.
+// lives in a small store rather than in either component. It counts turns, and
+// the logo always moves one place.
 let current = 0;
 const listeners = new Set<() => void>();
 

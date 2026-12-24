@@ -30,9 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function BodyBlock({ block }: { block: Block }) {
+function BodyBlock({ block, lang }: { block: Block; lang: Lang }) {
   if (block.kind === "h") return <h2 className="body-heading">{block.text}</h2>;
-  if (block.kind === "quote") return <blockquote>“{block.text}”</blockquote>;
+  if (block.kind === "quote") {
+    return <blockquote>{lang === "ar" ? `«${block.text}»` : `“${block.text}”`}</blockquote>;
+  }
   if (block.kind === "list") {
     return (
       <ol className="numbered">
@@ -97,7 +99,7 @@ export default async function InsightPage({ params }: Props) {
         <div className="post-body">
           <p className="post-lead">{insight.lead}</p>
           {insight.body.map((block, index) => (
-            <BodyBlock key={index} block={block} />
+            <BodyBlock key={index} block={block} lang={lang} />
           ))}
           <section aria-labelledby="post-sources" className="post-sources">
             <h2 id="post-sources">{t.post.sources}</h2>

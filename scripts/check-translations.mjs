@@ -1,12 +1,12 @@
 // Checks that each translation has the same shape as en.json: the same keys, the
 // same list lengths, and identical values for fields that must not be translated.
-// Usage: node scripts/check-translations.mjs [es fr de pt]
+// Usage: node scripts/check-translations.mjs [es fr de pt ar]
 import { readFileSync } from "node:fs";
 
 const dir = new URL("../content/translations/", import.meta.url);
 const read = (code) => JSON.parse(readFileSync(new URL(`${code}.json`, dir), "utf8"));
 const en = read("en");
-const codes = process.argv.slice(2).length ? process.argv.slice(2) : ["es", "fr", "de", "pt"];
+const codes = process.argv.slice(2).length ? process.argv.slice(2) : ["es", "fr", "de", "pt", "ar"];
 
 // Fields that stay exactly as they are in English.
 const FIXED = new Set(["slug", "src", "href", "kind", "project", "id", "plans"]);

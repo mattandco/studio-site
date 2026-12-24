@@ -293,7 +293,8 @@
     "notDone": "Ce qui, à notre connaissance, n’est pas fait",
     "gaps": [
       "Le site n’a pas été testé par une personne utilisant un lecteur d’écran.",
-      "L’affichage animé de la bannière d’accueil est décoratif et masqué aux lecteurs d’écran."
+      "L’affichage animé de la bannière d’accueil est décoratif et masqué aux lecteurs d’écran.",
+      "La version arabe a été ajoutée le 24 décembre 2026, après ce test. Ses pages ont été vérifiées aux largeurs d’un ordinateur et d’un téléphone, mais le test complet n’a pas été refait sur elles."
     ],
     "report": "Signaler un problème",
     "reportText": "Écrivez à {email} : une personne identifiée vous répondra.",

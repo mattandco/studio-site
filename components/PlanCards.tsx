@@ -29,7 +29,9 @@ export default function PlanCards({
   const yes = rows[FEATURES[0]].values[1];
 
   const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+    // The next choice sits to the left when the page reads right to left.
+    const [ahead, back] = document.dir === "rtl" ? ["ArrowLeft", "ArrowRight"] : ["ArrowRight", "ArrowLeft"];
+    const step = event.key === ahead || event.key === "ArrowDown" ? 1 : event.key === back || event.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     event.preventDefault();
     const next = (period + step + PRICES.length) % PRICES.length;

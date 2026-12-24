@@ -10,7 +10,7 @@ import { CASE_SOURCES } from "@/content/case-sources";
 import { getContent, getProject, nextProject, type Reasoned } from "@/content/i18n";
 import { STACKS } from "@/content/mockups";
 import { SITE } from "@/content/site";
-import { localePath, type Lang } from "@/lib/languages";
+import { getLanguage, localePath, type Lang } from "@/lib/languages";
 import { alternates, shareImages } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -282,7 +282,7 @@ export default async function CaseStudyPage({ params }: Props) {
               </h2>
               <ul className="case-sources">
                 {sources.map(({ title, href }) => (
-                  <li key={title} lang="en">
+                  <li key={title} lang="en" dir="ltr">
                     {href ? (
                       <a href={href} target="_blank" rel="noopener noreferrer" className="link">
                         {title}
@@ -331,7 +331,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <nav aria-label={t.nextCase} className="wrap next-case">
         <Link href={localePath(lang, `/work/${next.slug}`)}>
           <span className="next-case-label">{t.nextCase}</span>
-          <span className="next-case-name">{next.name} →</span>
+          <span className="next-case-name">{next.name} {getLanguage(lang).dir === "rtl" ? "←" : "→"}</span>
         </Link>
       </nav>
 

@@ -7,6 +7,7 @@ import { startPaper } from "@/lib/paper";
 const EO = "cubic-bezier(.16,1,.3,1)";
 const EW = "cubic-bezier(.77,0,.18,1)";
 const WIPE = [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)" }];
+const WIPE_RTL = [{ clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)" }];
 const UP = [
   { opacity: 0, transform: "translateY(44px)" },
   { opacity: 1, transform: "none" },
@@ -223,6 +224,7 @@ export default function Motion() {
     const vh = window.innerHeight;
     const made = new Map<Element, Animation[]>();
     const tint = tintFor(path);
+    const wipe = document.dir === "rtl" ? WIPE_RTL : WIPE;
     const prepare = (element: Element, kind: string) => {
       const list: Animation[] = [];
       const make = (node: Element, frames: Keyframe[], options: KeyframeAnimationOptions) => {
@@ -230,14 +232,14 @@ export default function Motion() {
         animation.pause();
         list.push(animation);
       };
-      if (kind === "rule") make(element, WIPE, { duration: 1900, easing: EW });
+      if (kind === "rule") make(element, wipe, { duration: 1900, easing: EW });
       if (kind === "up") make(element, UP, { duration: 1600, easing: EO });
       if (kind === "lines") {
         make(element, [{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }], { duration: 1700, easing: EO });
         const colour = getComputedStyle(element).color;
         make(element, [{ color: tint }, { color: tint, offset: 0.45 }, { color: colour }], { duration: 3000, easing: "ease-in-out" });
       }
-      if (kind === "rows") Array.from(element.children).forEach((child, index) => make(child, WIPE, { duration: 1900, delay: index * 170, easing: EW }));
+      if (kind === "rows") Array.from(element.children).forEach((child, index) => make(child, wipe, { duration: 1900, delay: index * 170, easing: EW }));
       if (kind === "kids") Array.from(element.children).forEach((child, index) => make(child, UP, { duration: 1600, delay: index * 130, easing: EO }));
       if (kind === "img") {
         make(element, [{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)" }], { duration: 2100, easing: EW });

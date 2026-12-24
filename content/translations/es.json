@@ -293,7 +293,8 @@
     "notDone": "Lo que sabemos que falta por hacer",
     "gaps": [
       "El sitio no ha sido probado por una persona que use un lector de pantalla.",
-      "La animación de la cabecera es decorativa y está oculta para los lectores de pantalla."
+      "La animación de la cabecera es decorativa y está oculta para los lectores de pantalla.",
+      "La versión en árabe se añadió el 24 de diciembre de 2026, después de esa prueba. Sus páginas se revisaron en anchos de ordenador y de móvil, pero la prueba completa no se ha repetido en ellas."
     ],
     "report": "Informar de un problema",
     "reportText": "Escriba a {email} y le responderá una persona con nombre y apellido.",

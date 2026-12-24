@@ -7,7 +7,7 @@ export default function SiteHeader({ lang, text, menu }: { lang: Lang; text: Nav
   return (
     <div className="header-bar" data-state="top">
       <header className="site-header">
-        <Link href={localePath(lang, "/")} className="logo">
+        <Link href={localePath(lang, "/")} dir="ltr" className="logo">
           <LogoMark lang={lang} />
           <span>Nestvested</span>
         </Link>

@@ -293,7 +293,8 @@
     "notDone": "O que sabemos que falta fazer",
     "gaps": [
       "O site não foi testado por uma pessoa a utilizar um leitor de ecrã.",
-      "A animação na área de destaque é decorativa e está oculta para os leitores de ecrã."
+      "A animação na área de destaque é decorativa e está oculta para os leitores de ecrã.",
+      "A versão em árabe foi acrescentada a 24 de dezembro de 2026, depois desse teste. As suas páginas foram verificadas em larguras de computador e de telemóvel, mas o teste completo não foi repetido nelas."
     ],
     "report": "Comunicar um problema",
     "reportText": "Escreva para {email} e uma pessoa designada responderá.",

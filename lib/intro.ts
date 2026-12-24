@@ -11,11 +11,11 @@ if(nav.type!=='reload'&&d.referrer&&new URL(d.referrer).origin===location.origin
 w.__nvCovered=true;
 var EO='cubic-bezier(.16,1,.3,1)',EIO='cubic-bezier(.76,0,.24,1)';
 var hues=["#D9480F","#2457D6","#138A55","#B57A00","#7B3FE4","#D6246E"],ring=[0,3,4,5,2,1];
-var step=Math.max(0,['en','fr','ru','es','ar','zh'].indexOf(d.documentElement.lang.slice(0,2)));
+var step=Math.max(0,['en','fr','ru','es','zh','ar'].indexOf(d.documentElement.lang.slice(0,2)));
 var cols=[0,5,4,1,2,3].map(function(p){return hues[ring[(p-step+6)%6]]});
 var pos=[[-3.6,-7.2],[-3.6,0],[-3.6,7.2],[3.6,-7.2],[3.6,0],[3.6,7.2]];
 var root=d.createElement('div');root.setAttribute('aria-hidden','true');root.setAttribute('data-nv-intro','');
-root.style.cssText='position:fixed;inset:0;z-index:100';
+root.style.cssText='position:fixed;inset:0;z-index:100;direction:ltr';
 var dots=pos.map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.88" style="fill:'+cols[i]+';transform-box:fill-box;transform-origin:center;transform:scale(0)"></circle>'}).join('');
 var chars='Nestvested'.split('').map(function(c){return '<span style="display:inline-block;overflow:hidden;vertical-align:top;padding:.1em 0 .18em;margin:-.1em 0 -.18em"><span data-c style="display:inline-block;transform:translateY(112%)">'+c+'</span></span>'}).join('');
 root.innerHTML='<style data-h>.logo{opacity:0}</style><div data-s style="position:absolute;inset:0;background:#fff"><div data-t style="position:absolute;left:0;right:0;bottom:0;height:1px;background:#242126;transform-origin:left center;transform:scaleX(0)"></div></div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span data-l style="display:inline-flex;align-items:baseline;gap:.24em;font-size:clamp(48px,8vw,128px);font-weight:500;letter-spacing:-0.02em;line-height:1.6;color:#242126;white-space:nowrap;transform-origin:0 0"><svg viewBox="-7 -10.5 14 21" style="flex:none;width:.493em;height:.74em;position:relative;top:.04em;overflow:visible">'+dots+'</svg><span style="display:inline-block;white-space:nowrap">'+chars+'</span></span></div>';

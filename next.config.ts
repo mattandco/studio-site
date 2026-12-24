@@ -30,14 +30,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // English stays at the plain addresses; other languages are at /es, /fr, /de and /pt.
+  // English stays at the plain addresses; other languages are at /es, /fr, /de, /pt and /ar.
   async redirects() {
     return [
       { source: "/en", destination: "/", permanent: true },
       { source: "/en/:path*", destination: "/:path*", permanent: true },
       // Languages the site no longer carries go to the same page in English.
-      { source: "/:lang(ar|ru|zh)", destination: "/", permanent: false },
-      { source: "/:lang(ar|ru|zh)/:path*", destination: "/:path*", permanent: false },
+      { source: "/:lang(ru|zh)", destination: "/", permanent: false },
+      { source: "/:lang(ru|zh)/:path*", destination: "/:path*", permanent: false },
     ];
   },
   async rewrites() {

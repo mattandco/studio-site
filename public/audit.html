@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Audit</title><style>iframe{position:absolute;left:-5000px;top:0;border:0}pre{font:13px monospace;white-space:pre-wrap}</style><pre id=o>running</pre><script>
+const paths=['','/insights','/accessibility',...['web-design','web-development','evidence-intelligence','branding','web-maintenance'].map(s=>'/services/'+s),...['collective-service','global-girls-foundation','community-trust-index','dual-diploma-switzerland'].map(s=>'/work/'+s),...['website-brief','performance-budget','accessible-colour'].map(s=>'/insights/'+s)];
+const jobs=[];for(const p of paths){for(const w of[320,360,768,1440])jobs.push(['ar',p,w]);for(const l of['en','es','fr','de','pt'])for(const w of[360,1440])jobs.push([l,p,w])}
+const out=[],hs={};let done=0,ok=0;const o=document.getElementById('o');
+const run=([l,p,w])=>new Promise(res=>{const u=(l=='en'?'':'/'+l)+p||'/';const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.width=w+15;f.height=900;f.src=u;document.body.append(f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument,e=d.documentElement,W=e.clientWidth,b=[];
+if(e.scrollWidth>W)b.push('scrolls '+e.scrollWidth+'/'+W);
+const txt=[...d.querySelectorAll('h1,h2,h3,h4,p,li,a,dt,dd,summary,button,td,th,label,input,textarea')].filter(x=>{const r=x.getBoundingClientRect();return r.width>2&&(r.left<-1||r.right>W+1)&&!x.closest('.skip,.mock,[class*=skip]')});
+if(txt.length)b.push('outside: '+txt.slice(0,3).map(x=>x.tagName+'.'+x.className+' '+x.textContent.slice(0,25)).join(' ; '));
+if(e.dir!=(l=='ar'?'rtl':'ltr')&&!(l!='ar'&&!e.dir))b.push('dir '+e.dir);if(!e.lang.startsWith(l))b.push('lang '+e.lang);
+const alt=[...d.querySelectorAll('link[hreflang]')].map(x=>x.hreflang);if(alt.length!=7||!alt.includes('ar'))b.push('hreflang '+alt);
+const og=d.querySelector('meta[property="og:image"]')?.content||'none';if(!og.includes('-'+l+'-'))b.push('og '+og);
+if(!d.querySelector('meta[name=description]')?.content)b.push('no description');
+if(l=='ar'&&/\{[a-z]+\}/.test(d.body.innerText))b.push('placeholder');
+if(/404/.test(d.title))b.push('404');
+b.length?out.push(u+' @'+w+': '+b.join(' | ')):ok++;f.remove();done++;o.textContent=done+'/'+jobs.length+' checked, '+ok+' clean\n'+out.join('\n')+(done==jobs.length?'\nFINISHED':'');res()},1200)});
+(async()=>{const q=[...jobs];await Promise.all([...Array(10)].map(async()=>{while(q.length)await run(q.shift())}));})();
+</script>

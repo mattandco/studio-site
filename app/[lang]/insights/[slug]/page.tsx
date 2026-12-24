@@ -7,7 +7,7 @@ import ReadingBar from "@/components/ReadingBar";
 import { getContent, getInsight, readingMinutes, type Block } from "@/content/i18n";
 import { SITE } from "@/content/site";
 import { localePath, type Lang } from "@/lib/languages";
-import { alternates } from "@/lib/seo";
+import { alternates, shareImages } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: insight.title,
     description: insight.summary,
     alternates: alternates(lang, `/insights/${slug}`),
-    openGraph: { title: insight.title, description: insight.summary, type: "article" },
+    openGraph: { title: insight.title, description: insight.summary, type: "article", images: shareImages(lang) },
   };
 }
 

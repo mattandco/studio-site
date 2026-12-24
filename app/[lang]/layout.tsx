@@ -5,7 +5,7 @@ import { SITE } from "@/content/site";
 import { fontClasses } from "@/lib/fonts";
 import { introScript } from "@/lib/intro";
 import { getLanguage, LANGUAGES, localePath, type Lang } from "@/lib/languages";
-import { alternates } from "@/lib/seo";
+import { alternates, shareImages } from "@/lib/seo";
 import "../globals.css";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -32,8 +32,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: SITE.name,
       type: "website",
       locale: getLanguage(lang).locale,
+      images: shareImages(lang),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: shareImages(lang) },
   };
 }
 

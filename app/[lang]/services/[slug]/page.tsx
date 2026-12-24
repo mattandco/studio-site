@@ -6,7 +6,7 @@ import { ClosingCta, FactRow, NumberedRows, Questions } from "@/components/PageP
 import PlanCards from "@/components/PlanCards";
 import { getContent, getProject, getServicePage, type ServiceSection } from "@/content/i18n";
 import { localePath, type Lang } from "@/lib/languages";
-import { alternates } from "@/lib/seo";
+import { alternates, shareImages } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: page.title,
     description: page.description,
     alternates: alternates(lang, `/services/${slug}`),
-    openGraph: { title: page.title, description: page.description },
+    openGraph: { title: page.title, description: page.description, images: shareImages(lang) },
   };
 }
 

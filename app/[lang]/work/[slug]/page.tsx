@@ -11,7 +11,7 @@ import { getContent, getProject, nextProject, type Reasoned } from "@/content/i1
 import { STACKS } from "@/content/mockups";
 import { SITE } from "@/content/site";
 import { localePath, type Lang } from "@/lib/languages";
-import { alternates } from "@/lib/seo";
+import { alternates, shareImages } from "@/lib/seo";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.name,
     description: project.summary,
     alternates: alternates(lang, `/work/${slug}`),
-    openGraph: { title: project.name, description: project.summary },
+    openGraph: { title: project.name, description: project.summary, images: shareImages(lang) },
   };
 }
 

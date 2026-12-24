@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Widths</title><style>body{margin:0;display:flex;gap:12px;background:#ccc;align-items:flex-start}iframe{border:0;background:#fff;flex:none}pre{position:fixed;bottom:0;left:0;margin:0;background:#ff0;font:12px monospace;z-index:9;white-space:pre-wrap}</style><pre id=o></pre><script>
+const q=new URLSearchParams(location.search),w=q.get('w')||390,h=q.get('h')||844,s=+(q.get('s')||0);
+const o=document.getElementById('o');
+q.get('p').split(',').forEach(p=>{const f=document.createElement('iframe');f.src=p;f.width=w;f.height=h;f.title=p;document.body.append(f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument,e=d.documentElement;if(s)f.contentWindow.scrollTo({top:s,behavior:'instant'});
+const bad=[...d.body.querySelectorAll('*')].filter(x=>{const r=x.getBoundingClientRect();return r.width&&(r.left<-1||r.right>+w+1)&&getComputedStyle(x).position!=='fixed'}).slice(0,6).map(x=>x.tagName+'.'+(x.className.baseVal??x.className)+' '+Math.round(x.getBoundingClientRect().left)+'..'+Math.round(x.getBoundingClientRect().right));
+o.textContent+=p+' page '+e.scrollWidth+'/'+e.clientWidth+' h'+e.scrollHeight+' out: '+bad.join(' | ')+'\n'},4500)});
+</script>

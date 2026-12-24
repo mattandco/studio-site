@@ -370,6 +370,11 @@ textarea::placeholder {
 .hero-unit > span {
   display: inline-block;
 }
+/* A whole Arabic word sits in one box, so it needs room at the sides and for its tails. */
+.hero-display :lang(ar) .hero-unit {
+  padding: 0.1em 0.08em 0.3em;
+  margin: -0.1em -0.08em -0.3em;
+}
 .hero-foot {
   display: flex;
   flex-wrap: wrap;
